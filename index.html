@@ -757,10 +757,10 @@ function renderToday() {
     </div>
 
     <div class="card" style="border:1.5px solid var(--gold);background:var(--gold-soft);">
-      <div class="eyebrow">Optional Member Upgrades · 3 Order Bumps</div>
+      <div class="eyebrow">Bonus Collection · All 3 Unlocked</div>
       <h3 class="card-title">Deepen Love, Healing &amp; Provision</h3>
-      <p class="muted" style="margin:0 0 10px;">Explore <strong>Archangel Raphael’s Novena of Love</strong>, <strong>10 Lost Prayers of Padre Pio</strong>, and <strong>10 Hidden Laws of Solomon</strong>.</p>
-      <button class="btn btn-gold btn-sm" onclick="switchTab('extras')">👑 Open Extras Tab</button>
+      <p class="muted" style="margin:0 0 10px;">Read <strong>Archangel Raphael’s Novena of Love</strong>, <strong>10 Lost Prayers of Padre Pio</strong>, and <strong>10 Hidden Laws of Solomon</strong> — included &amp; ready offline.</p>
+      <button class="btn btn-gold btn-sm" onclick="switchTab('extras')">👑 Open Bonus Guides</button>
     </div>
   `;
 }
@@ -1035,50 +1035,23 @@ function renderExtras() {
   const el = document.getElementById('view-extras');
   let cards = '';
   DATA.order_bumps.forEach(b => {
-    const unlocked = !!state.unlockedBumps[b.id];
     const done = bumpDoneCount(b);
     const total = b.items.length;
-    const first = b.items[0];
-    if (unlocked) {
-      cards += `
-        <div class="card">
-          <img class="banner-img" src="${DATA.images[b.art_key]}" alt="${esc(b.title)}" style="height:138px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span class="pill done">✓ Unlocked</span>
-            <span class="muted" style="font-size:0.78rem;font-weight:700;">${done} / ${total} Done</span>
-          </div>
-          <h3 class="card-title">${esc(b.title)}</h3>
-          <p class="muted" style="margin:0 0 10px;">${esc(b.subtitle)}</p>
-          <button class="btn btn-gold" onclick="openBump('${b.id}')">Open Full Guide (${total} ${b.item_prefix}s)</button>
-        </div>`;
-    } else {
-      cards += `
-        <div class="card" style="border-color:var(--gold);">
-          <img class="banner-img" src="${DATA.images[b.art_key]}" alt="${esc(b.title)}" style="height:138px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span class="pill">🔒 Locked · Member Upgrade</span>
-            <span class="muted" style="font-size:0.75rem;font-weight:700;">${esc(b.badge)}</span>
-          </div>
-          <h3 class="card-title">${esc(b.title)}</h3>
-          <p class="muted" style="margin:0 0 8px;">${esc(b.subtitle)}</p>
-          <details style="margin-bottom:10px;">
-            <summary style="font-size:0.84rem;font-weight:700;color:var(--gold-dark);cursor:pointer;">Preview ${b.item_prefix} #1 Free</summary>
-            <div class="verse-box" style="margin:6px 0;">${esc(first.verse)}</div>
-            <p style="font-size:0.88rem;margin:0 0 4px;"><strong>${esc(first.title)}:</strong> ${esc(first.body)}</p>
-            ${first.action ? `<p class="muted" style="margin:4px 0 0;"><em>${esc(first.action)}</em></p>` : ''}
-          </details>
-          <a class="btn btn-gold btn-sm" href="${esc(b.checkout_url)}" target="_blank" style="margin-bottom:8px;">Unlock Instant Access — ${esc(b.checkout_url.startsWith('http') ? 'Get Add-On' : b.checkout_url)}</a>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <input type="text" id="code_${b.id}" placeholder="Already purchased? Enter access code" style="font-size:0.82rem;padding:7px 9px;">
-            <button class="btn btn-outline btn-sm" style="width:auto;flex-shrink:0;" onclick="tryUnlockBump('${b.id}')">Unlock</button>
-          </div>
-          <div id="msg_${b.id}" style="font-size:0.78rem;margin-top:4px;color:#A1492C;"></div>
-        </div>`;
-    }
+    cards += `
+      <div class="card">
+        <img class="banner-img" src="${DATA.images[b.art_key]}" alt="${esc(b.title)}" style="height:138px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span class="pill done">✓ Unlocked</span>
+          <span class="muted" style="font-size:0.78rem;font-weight:700;">${done} / ${total} Done</span>
+        </div>
+        <h3 class="card-title">${esc(b.title)}</h3>
+        <p class="muted" style="margin:0 0 10px;">${esc(b.subtitle)}</p>
+        <button class="btn btn-gold" onclick="openBump('${b.id}')">Open Full Guide (${total} ${b.item_prefix}s)</button>
+      </div>`;
   });
   el.innerHTML = `
-    <h2 class="sec-title">Order Bumps &amp; Upgrades</h2>
-    <p class="muted" style="margin:0 0 12px;">Optional devotional companions to deepen love, healing, and biblical financial wisdom. Already ordered one? Enter your access code to unlock it right here offline.</p>
+    <h2 class="sec-title">Bonus Guides &amp; Companions</h2>
+    <p class="muted" style="margin:0 0 12px;">All three companion guides are unlocked and included right here — ready to read and track offline anytime.</p>
     ${cards}
   `;
 }
